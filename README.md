@@ -15,7 +15,7 @@ Apply status effects in a couple of clicks. Save presets, bind them to hotkeys, 
 - **Brush mode:** aim at creatures and the selected effect is applied to them instantly.
 - **Clear effects:** remove all effects from the selected target with one key.
 
-<video src="docs/brush_mode.mp4" controls>Brush mode</video>
+https://github.com/user-attachments/assets/e0ecc3c6-59d0-45ed-bd1c-2a6d392e9038
 
 ## Default keys
 
