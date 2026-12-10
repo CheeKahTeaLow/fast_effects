@@ -1,0 +1,53 @@
+{
+  "key.category.fast_effects.mod_name": "Fast Effects",
+
+  "key.fast_effects.open_window": "Open Effects window",
+  "key.fast_effects.target.switch": "Change the default target",
+  "key.fast_effects.brush_mode.toggle": "Toggle \"Brush\" mode",
+  "key.fast_effects.clear": "Clear effects",
+
+  "text.fast_effects.shift": "\n\n§2§oHold SHIFT for more info",
+  "text.fast_effects.toggle": "\n§2You can switch using a key",
+  "text.fast_effects.use": "\n§2Can be used via a key",
+
+  "text.fast_effects.duration": "Duration: ",
+  "text.fast_effects.duration.value": "%s sec",
+
+  "text.fast_effects.button.effect.entity": "Apply to entity",
+  "text.fast_effects.button.effect.self": "Apply to yourself",
+  "text.fast_effects.button.preset.save": "Save preset",
+  "text.fast_effects.button.preset.update": "Update preset",
+  "text.fast_effects.button.brush_mode": "Brush mode",
+  "text.fast_effects.button.effect.clear": "Clear effects",
+
+  "text.fast_effects.fast_duration.first": "1m",
+  "text.fast_effects.fast_duration.second": "30m",
+  "text.fast_effects.fast_duration.third": "1h",
+
+  "text.fast_effects.infinite": "Infinite",
+  "text.fast_effects.infinite.short": "Inf.",
+
+  "text.fast_effects.command_not_available": "§cCommand unavailable\n§rYou may not have sufficient permissions",
+  "text.fast_effects.missing_entity": "§cNo entity\n§rAim at an entity",
+  "text.fast_effects.select_an_effect": "§eSelect an effect",
+
+  "text.fast_effects.clear.description": "Removes effects from the selected target",
+
+  "text.fast_effects.preset.delete": "Hold a preset to delete it",
+  "text.fast_effects.preset.exist": "§cPreset already exists",
+
+  "text.fast_effects.hotkey.no_shift": "§cSHIFT is not supported",
+  "text.fast_effects.hotkey.need_modifier": "§cA modifier key is required (CTRL or ALT)",
+  "text.fast_effects.hotkey.reserved": "§cThe hotkey is reserved",
+  "text.fast_effects.hotkey.listening": "Listening...",
+  "text.fast_effects.hotkey.remove": "Press DELETE or BACKSPACE to remove hotkey",
+  "text.fast_effects.hotkey": "HOTKEY",
+
+  "text.fast_effects.target.self": "Applying to §6yourself",
+  "text.fast_effects.target.entity": "Applying to §dentity",
+  "text.fast_effects.target.pick_default": "Right-click to make this the default target for hotkeys",
+  "text.fast_effects.brush_mode.enabled": "\"Brush\" mode is §aenabled",
+  "text.fast_effects.brush_mode.disabled": "\"Brush\" mode is §cdisabled",
+  "text.fast_effects.brush_mode.description": "Instant effect application on hover\n§8Does not work while a screen is open",
+  "text.fast_effects.brush_mode.description.extended": "\n\nWhen enabled, automatically changes the default target to \"entity\"\n\nWhen enabled, changing the default target is disabled\n\nWhen enabled, the preset is set in the settings when using a hotkey"
+}

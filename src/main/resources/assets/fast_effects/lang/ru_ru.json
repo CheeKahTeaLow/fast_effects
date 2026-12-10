@@ -1,0 +1,54 @@
+{
+  "key.category.fast_effects.mod_name": "Fast Effects",
+
+  "key.fast_effects.open_window": "Открыть окно",
+  "key.fast_effects.target.switch": "Смена цели по умолчанию",
+  "key.fast_effects.brush_mode.toggle": "Переключить режим \"Кисти\"",
+  "key.fast_effects.clear": "Очистить эффекты",
+
+  "text.fast_effects.shift": "\n\n§2§oУдерживайте SHIFT, чтобы узнать больше",
+  "text.fast_effects.toggle": "\n§2Можно переключать по клавише",
+  "text.fast_effects.use": "\n§2Можно использовать по клавише",
+
+  "text.fast_effects.duration": "Длительность: ",
+  "text.fast_effects.duration.value": "%s сек",
+
+  "text.fast_effects.button.effect.entity": "Применить к сущности",
+  "text.fast_effects.button.effect.self": "Применить к себе",
+  "text.fast_effects.button.preset.save": "Сохранить пресет",
+  "text.fast_effects.button.preset.update": "Обновить пресет",
+  "text.fast_effects.button.brush_mode": "Режим кисти",
+  "text.fast_effects.button.effect.clear": "Очистить эффекты",
+
+  "text.fast_effects.fast_duration.first": "1м",
+  "text.fast_effects.fast_duration.second": "30м",
+  "text.fast_effects.fast_duration.third": "1ч",
+
+  "text.fast_effects.infinite": "Бесконечная",
+  "text.fast_effects.infinite.short": "Беск.",
+
+  "text.fast_effects.command_not_available": "§cКоманда недоступна\nВозможно, у вас недостаточно прав",
+  "text.fast_effects.missing_entity": "§cНет сущности\nНаведите прицел на сущность",
+  "text.fast_effects.select_an_effect": "§eВыберите эффект",
+
+  "text.fast_effects.clear.description": "Очищает эффекты выбранной цели",
+
+  "text.fast_effects.preset.delete": "Удерживайте пресет, чтобы удалить",
+  "text.fast_effects.preset.exist": "§cПресет существует",
+
+  "text.fast_effects.hotkey.no_shift": "§cSHIFT не поддерживается",
+  "text.fast_effects.hotkey.need_modifier": "§cТребуется клавиша-модификатор (CTRL или ALT)",
+  "text.fast_effects.hotkey.reserved": "§cХоткей зарезервирован",
+  "text.fast_effects.hotkey.listening": "Слушаем...",
+  "text.fast_effects.hotkey.remove": "Нажмите DELETE или BACKSPACE, чтобы удалить хоткей",
+  "text.fast_effects.hotkey": "ХОТКЕЙ",
+
+  "text.fast_effects.target.self": "Применяется на §6себя",
+  "text.fast_effects.target.entity": "Применяется на §dсущность",
+  "text.fast_effects.target.pick_default": "ПКМ по кнопке, чтобы применять эффекты через хоткей на эту цель по умолчанию",
+
+  "text.fast_effects.brush_mode.enabled": "Режим Кисти §aвключён",
+  "text.fast_effects.brush_mode.disabled": "Режим Кисти §cвыключен",
+  "text.fast_effects.brush_mode.description": "Мгновенное применение эффекта при наведении\n§8Не работает при открытом окне или инвентаре",
+  "text.fast_effects.brush_mode.description.extended": "\n\nПри включении автоматически меняется цель по умолчанию на \"сущность\"\n\nПока режим включён, цель по умолчанию менять нельзя\n\nЕсли включён, то пресет по хоткею выбирается в окне настроек при использовании хоткея"
+}

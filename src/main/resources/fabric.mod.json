@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "fast_effects",
+	"version": "${version}",
+	"name": "Fast Effects",
+	"description": "Apply status effects in a couple of clicks. Save presets, bind them to hotkeys, and apply effects to yourself or to any creature you aim at.",
+	"authors": [
+		{ "name": "CheeKahTeaLow", "contact": { "homepage": "https://github.com/CheeKahTeaLow" } }
+	],
+	"contact": {
+		"homepage": "https://github.com/CheeKahTeaLow/fast_effects",
+		"sources": "https://github.com/CheeKahTeaLow/fast_effects"
+	},
+	"license": "CC-BY-NC-SA-4.0",
+	"icon": "assets/fast_effects/fast-effects-icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"cheekah.tealow.fast_effects.FastEffectsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
