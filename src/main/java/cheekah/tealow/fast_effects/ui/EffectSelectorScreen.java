@@ -409,9 +409,8 @@ public class EffectSelectorScreen extends Screen {
     }
 
     private static void renderBackground() {
-        g.outline(windowX, windowY, windowW, windowH, BORDER_COLOR);
-        g.horizontalLine(windowX, windowRightBorder, separatorY, BORDER_COLOR);
-        g.verticalLine(presetsX, windowY, separatorY, BORDER_COLOR);
+        g.horizontalLine(windowX + 10, windowRightBorder - 10 - 1, separatorY, BORDER_COLOR);
+        g.verticalLine(presetsX, windowY + 10, separatorY - 10 - 1, BORDER_COLOR);
     }
 
     private static void renderEffectNameTooltip(Identifier effect) {
