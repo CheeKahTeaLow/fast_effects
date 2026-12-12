@@ -15,7 +15,7 @@
 - **Режим «Кисть»:** наводите прицел на существ, и выбранный эффект применяется на них сразу.
 - **Очистка эффектов:** снимает все эффекты с выбранной цели одной клавишей.
 
-[<video src="docs/brush_mode.mp4" controls>Brush mode</video>](https://github.com/user-attachments/assets/e0ecc3c6-59d0-45ed-bd1c-2a6d392e9038)
+https://github.com/user-attachments/assets/e0ecc3c6-59d0-45ed-bd1c-2a6d392e9038
 
 ## Клавиши по умолчанию
 
