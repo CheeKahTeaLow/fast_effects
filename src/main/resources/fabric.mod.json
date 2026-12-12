@@ -4,12 +4,23 @@
 	"version": "${version}",
 	"name": "Fast Effects",
 	"description": "Apply status effects in a couple of clicks. Save presets, bind them to hotkeys, and apply effects to yourself or to any creature you aim at.",
-	"authors": [
-		{ "name": "CheeKahTeaLow", "contact": { "homepage": "https://github.com/CheeKahTeaLow" } }
-	],
+	"authors": [{
+		"name": "CheeKahTeaLow",
+		"contact": {
+			"homepage": "https://github.com/CheeKahTeaLow"
+		}
+	}],
 	"contact": {
-		"homepage": "https://github.com/CheeKahTeaLow/fast_effects",
-		"sources": "https://github.com/CheeKahTeaLow/fast_effects"
+		"homepage": "https://modrinth.com/mod/fast_effects",
+		"sources": "https://github.com/CheeKahTeaLow/fast_effects",
+		"issues": "https://github.com/CheeKahTeaLow/fast_effects/issues"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"fast_effects.link.curseforge": "https://www.curseforge.com/minecraft/mc-mods/fast-effects"
+			}
+		}
 	},
 	"license": "CC-BY-NC-SA-4.0",
 	"icon": "assets/fast_effects/fast-effects-icon.png",

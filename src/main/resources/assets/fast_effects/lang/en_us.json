@@ -1,6 +1,8 @@
 {
   "key.category.fast_effects.mod_name": "Fast Effects",
 
+  "fast_effects.link.curseforge": "CurseForge",
+
   "key.fast_effects.open_window": "Open Effects window",
   "key.fast_effects.target.switch": "Change the default target",
   "key.fast_effects.brush_mode.toggle": "Toggle \"Brush\" mode",
