@@ -130,6 +130,9 @@ public class EffectSelectorScreen extends Screen {
             Component.translatable("text.fast_effects.brush_mode.description.extended")))
         );
 
+    private static final int MAX_VIEW_W = 456;
+    private static final int MAX_VIEW_H = 256;
+
     private static final long DELETE_HOLD_MS = 1000;
     private static final long DELETE_DELAY_MS = 300;
     private static final long DELETE_HINT_DELAY_MS = 1000;
@@ -138,19 +141,20 @@ public class EffectSelectorScreen extends Screen {
     private static long presetZoneHoverStart = -1;
     private static long holdStart;
 
-    private static int rightPadding;
+    private static int widthCenter;
 
-    private static int mainWindowW, mainWindowH;
-    private static int mainWindowRightBorder;
+    private static int windowX, windowY, windowW, windowH;
+    private static int rightPadding, leftPadding, topPadding;
+
+    private static int windowRightBorder;
 
     private static int separatorY;
 
     private static int selectedEffectNameY;
 
     private static int presetsX, presetsY, presetsY1, presetsX1;
-    private static int presetsXStart;
-    private static int presetsWidth;
-    private static int presetsHeight;
+    private static int presetsXStart, presetsYStart;
+    private static int presetsWidth, presetsHeight;
 
     private static boolean isEffectCommandAvailable;
 
@@ -177,31 +181,42 @@ public class EffectSelectorScreen extends Screen {
         font_ = this.font;
 
         // 456x256
-        int screenWidth = this.width;
-        int screenHeight = this.height;
-        int widthCenter = screenWidth / 2;
 
-        rightPadding = screenWidth - PADDING - MARGIN;
+        int viewW = Math.min(this.width, MAX_VIEW_W);
+        int viewH = Math.min(this.height, MAX_VIEW_H);
+        int offX = (this.width - viewW) / 2;
+        int offY = (this.height - viewH) / 2;
 
-        mainWindowW = screenWidth - MARGIN * 2;
-        mainWindowH = screenHeight - MARGIN * 2;
+        windowX = offX + MARGIN;
+        windowY = offY + MARGIN;
 
-        mainWindowRightBorder = screenWidth - MARGIN - 1;
-        separatorY = (int) (screenHeight * 0.41796875); // 107 px
+        leftPadding = windowX + PADDING;
+        topPadding = windowY + PADDING;
+        presetsYStart = windowY + PADDING;
 
-        selectedEffectNameY = (int) (screenHeight * 0.58984375); // 151 px
-        int levelY = (int) (screenHeight * 0.63671875); // 163 px
+        widthCenter = offX + viewW / 2;
+
+        rightPadding = offX + viewW - PADDING - MARGIN;
+
+        windowW = viewW - MARGIN * 2;
+        windowH = viewH - MARGIN * 2;
+        windowRightBorder = offX + viewW - MARGIN - 1;
+
+        separatorY = offY + (int) (viewH * 0.41796875); // 107 px
+
+        selectedEffectNameY = offY + (int) (viewH * 0.58984375); // 151 px
+        int levelY = offY + (int) (viewH * 0.63671875); // 163 px
 
         // Slider
-        int levelSliderW = widthCenter - LEFT_PADDING;
+        int levelSliderW = widthCenter - leftPadding;
         int levelSliderY = levelY + CONTROL_BUTTON_SIZE / 2;
 
-        addRenderableWidget(new Slider(LEFT_PADDING, levelSliderY, levelSliderW, EffectEditorState.MIN_LEVEL, EffectEditorState.MAX_LEVEL, EffectEditorState::amplifier, EffectEditorState::setAmplifier, () -> {}));
+        addRenderableWidget(new Slider(leftPadding, levelSliderY, levelSliderW, EffectEditorState.MIN_LEVEL, EffectEditorState.MAX_LEVEL, EffectEditorState::amplifier, EffectEditorState::setAmplifier, () -> {}));
 
         // Duration input
-        int durationY = (int) (screenHeight * 0.73046875); // 187 px
+        int durationY = offY + (int) (viewH * 0.73046875); // 187 px
 
-        durationInput = new EditBox(font_, LEFT_PADDING, durationY, widthCenter - LEFT_PADDING, CONTROL_BUTTON_SIZE, Component.empty()) {
+        durationInput = new EditBox(font_, leftPadding, durationY, widthCenter - leftPadding, CONTROL_BUTTON_SIZE, Component.empty()) {
             @Override
             public ComponentPath nextFocusPath(@NonNull FocusNavigationEvent event) {
                 return null;
@@ -212,12 +227,12 @@ public class EffectSelectorScreen extends Screen {
 
         addRenderableWidget(durationInput);
 
-        presetsX = (int) (screenWidth * 0.73684210526315); // 336 px
-        presetsY = MAIN_WINDOW_Y;
+        presetsX = offX + (int) (viewW * 0.73684210526315); // 336 px
+        presetsY = windowY;
         presetsY1 = separatorY;
-        presetsX1 = mainWindowRightBorder;
+        presetsX1 = windowRightBorder;
         presetsXStart = presetsX + PADDING;
-        presetsWidth = mainWindowRightBorder - presetsXStart - PADDING;
+        presetsWidth = windowRightBorder - presetsXStart - PADDING;
         presetsHeight = separatorY - presetsY;
 
         // Effect buttons
@@ -227,7 +242,7 @@ public class EffectSelectorScreen extends Screen {
                     EFFECT_ICON_SIZE, effect, Effects.getTexturePath(effect),
                     () -> effect.equals(EffectEditorState.effect()),
                     () -> EffectEditorState.pickEffect(effect),
-                    MAIN_WINDOW_X, TOP_PADDING - 2, presetsX, separatorY - PADDING + 3
+                    windowX, topPadding - 2, presetsX, separatorY - PADDING + 3
             )));
         }
         layoutEffects();
@@ -272,11 +287,11 @@ public class EffectSelectorScreen extends Screen {
         int maxTextWidth = Math.max(applyTextW, Math.max(yourselfTextW, saveTextW));
         if (maxTextWidth >= applyW) applyW = maxTextWidth + 6;
 
-        if(applyW * 3 >= mainWindowW - PADDING * 2) {
-            applyW = mainWindowW / 3 - (MARGIN * 2 - PADDING * 2);
+        if(applyW * 3 >= windowW - PADDING * 2) {
+            applyW = windowW / 3 - (MARGIN * 2 - PADDING * 2);
         }
         int applyX = widthCenter - applyW / 2;
-        int applyY = screenHeight - MARGIN - 24;
+        int applyY = offY + viewH - MARGIN - 24;
         int applyH = 16;
 
         int yourselfX = applyX - applyW - 4;
@@ -313,7 +328,7 @@ public class EffectSelectorScreen extends Screen {
             brushW = (widthCenter - MARGIN) / 2 - (MARGIN * 2 - PADDING * 2);
         }
         int brushH = 16;
-        int brushX = LEFT_PADDING;
+        int brushX = leftPadding;
         int brushY = separatorY + 8;
 
         int clearX = brushX + brushW + 4;
@@ -348,7 +363,7 @@ public class EffectSelectorScreen extends Screen {
         int updateTextW = font_.width(UPDATE_PRESET_TEXT);
         if(updateTextW >= updateW) updateW = 130;
 
-        int updateX = mainWindowRightBorder - updateW - PADDING;
+        int updateX = windowRightBorder - updateW - PADDING;
         int updateY = separatorY + 8;
         int updateH = 16;
 
@@ -384,7 +399,7 @@ public class EffectSelectorScreen extends Screen {
         renderDeletePresetTooltip();
 
         if(EffectEditorState.hasEffect()) {
-            g.centeredText(font_, Effects.getName(EffectEditorState.effect()), (this.width + LEFT_PADDING + MARGIN) / 4, selectedEffectNameY, TEXT_COLOR);
+            g.centeredText(font_, Effects.getName(EffectEditorState.effect()), (widthCenter + (leftPadding + windowX) / 2) / 2, selectedEffectNameY, TEXT_COLOR);
         }
 
         if(hoveredEffect != null &&
@@ -394,9 +409,9 @@ public class EffectSelectorScreen extends Screen {
     }
 
     private static void renderBackground() {
-        g.outline(MAIN_WINDOW_X, MAIN_WINDOW_Y, mainWindowW, mainWindowH, BORDER_COLOR);
-        g.horizontalLine(MAIN_WINDOW_X, mainWindowRightBorder, separatorY, BORDER_COLOR);
-        g.verticalLine(presetsX, MAIN_WINDOW_Y, separatorY, BORDER_COLOR);
+        g.outline(windowX, windowY, windowW, windowH, BORDER_COLOR);
+        g.horizontalLine(windowX, windowRightBorder, separatorY, BORDER_COLOR);
+        g.verticalLine(presetsX, windowY, separatorY, BORDER_COLOR);
     }
 
     private static void renderEffectNameTooltip(Identifier effect) {
@@ -432,10 +447,10 @@ public class EffectSelectorScreen extends Screen {
 
     private static void renderPresets() {
         int x = presetsXStart;
-        int y = PRESETS_Y_START - scrollPresetsY;
-        int width = mainWindowRightBorder - x - PADDING;
+        int y = presetsYStart - scrollPresetsY;
+        int width = windowRightBorder - x - PADDING;
 
-        g.enableScissor(presetsXStart, PRESETS_Y_START, mainWindowRightBorder, separatorY - PADDING + 2);
+        g.enableScissor(presetsXStart, presetsYStart, windowRightBorder, separatorY - PADDING + 2);
 
         for(int i = 0; i < presets.size(); i++) {
             int rowY = y + i * PRESET_ROW_HEIGHT;
@@ -511,25 +526,25 @@ public class EffectSelectorScreen extends Screen {
     }
 
     private void layoutEffects() {
-        int x = LEFT_PADDING, y = TOP_PADDING - scrollMainY;
+        int x = leftPadding, y = topPadding - scrollMainY;
         for(EffectButton button : effectButtons) {
             button.setPosition(x, y);
-            button.visible = y + EFFECT_ICON_SIZE > TOP_PADDING - 2 && y < separatorY - PADDING + 3;
+            button.visible = y + EFFECT_ICON_SIZE > topPadding - 2 && y < separatorY - PADDING + 3;
 
             x += EFFECT_SIZE;
             if(x + EFFECT_ICON_SIZE > presetsX) {
-                x = LEFT_PADDING;
+                x = leftPadding;
                 y += EFFECT_SIZE;
             }
         }
     }
 
     private static int presetIndexAt(int mouseY) {
-        if(presets.isEmpty() || !isInsideRelative(presetsXStart, PRESETS_Y_START, presetsWidth, presetsHeight)) {
+        if(presets.isEmpty() || !isInsideRelative(presetsXStart, presetsYStart, presetsWidth, presetsHeight)) {
             return -1;
         }
 
-        int relativeY = mouseY - PRESETS_Y_START + scrollPresetsY;
+        int relativeY = mouseY - presetsYStart + scrollPresetsY;
         int index = relativeY / PRESET_ROW_HEIGHT;
         int offsetInRow = relativeY % PRESET_ROW_HEIGHT;
 
@@ -575,7 +590,7 @@ public class EffectSelectorScreen extends Screen {
         EffectPresetStorage.remove(preset);
         presets = EffectPresetStorage.getPresets();
 
-        int visibleHeight = separatorY - TOP_PADDING * 2;
+        int visibleHeight = separatorY - topPadding * 2;
         int maxScroll = Math.max(0, presets.size() * EFFECT_SIZE - visibleHeight);
         scrollPresetsY = Math.min(scrollPresetsY, maxScroll / EFFECT_SIZE * EFFECT_SIZE);
 
@@ -708,8 +723,8 @@ public class EffectSelectorScreen extends Screen {
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         int rows = 0, currentRow = 0;
 
-        if(isInsideAbsolute(MAIN_WINDOW_X, MAIN_WINDOW_Y, presetsX, separatorY)) {
-            int columns = (presetsX - LEFT_PADDING) / EFFECT_SIZE;
+        if(isInsideAbsolute(windowX, windowY, presetsX, separatorY)) {
+            int columns = (presetsX - leftPadding) / EFFECT_SIZE;
             if (columns <= 0) return false;
             rows = (effects.size() + columns - 1) / columns;
             currentRow = Math.round((float) scrollMainY / EFFECT_SIZE);
@@ -721,13 +736,13 @@ public class EffectSelectorScreen extends Screen {
         }
 
         int contentHeight = rows * EFFECT_SIZE;
-        int visibleHeight = separatorY - TOP_PADDING * 2;
+        int visibleHeight = separatorY - topPadding - TOP_PADDING;
         int maxScroll = Math.max(0, contentHeight - visibleHeight);
         int direction = (int) Math.signum(scrollY);
         int maxRowsScrolled = maxScroll / EFFECT_SIZE;
         int newRow = Math.clamp(currentRow - direction, 0, maxRowsScrolled);
 
-        if(isInsideAbsolute(MAIN_WINDOW_X, MAIN_WINDOW_Y, presetsX, separatorY)) {
+        if(isInsideAbsolute(windowX, windowY, presetsX, separatorY)) {
             scrollMainY = newRow * EFFECT_SIZE;
             layoutEffects();
         }
