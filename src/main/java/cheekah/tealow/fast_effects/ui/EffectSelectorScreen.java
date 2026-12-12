@@ -143,7 +143,8 @@ public class EffectSelectorScreen extends Screen {
 
     private static int widthCenter;
 
-    private static int windowX, windowY, windowW, windowH;
+    private static int windowX;
+    private static int windowY;
     private static int rightPadding, leftPadding, topPadding;
 
     private static int windowRightBorder;
@@ -189,6 +190,7 @@ public class EffectSelectorScreen extends Screen {
 
         windowX = offX + MARGIN;
         windowY = offY + MARGIN;
+        int windowW = viewW - MARGIN * 2;
 
         leftPadding = windowX + PADDING;
         topPadding = windowY + PADDING;
@@ -198,14 +200,13 @@ public class EffectSelectorScreen extends Screen {
 
         rightPadding = offX + viewW - PADDING - MARGIN;
 
-        windowW = viewW - MARGIN * 2;
-        windowH = viewH - MARGIN * 2;
         windowRightBorder = offX + viewW - MARGIN - 1;
 
         separatorY = offY + (int) (viewH * 0.41796875); // 107 px
 
         selectedEffectNameY = offY + (int) (viewH * 0.58984375); // 151 px
         int levelY = offY + (int) (viewH * 0.63671875); // 163 px
+        int durationY = offY + (int) (viewH * 0.73046875); // 187 px
 
         // Slider
         int levelSliderW = widthCenter - leftPadding;
@@ -214,8 +215,6 @@ public class EffectSelectorScreen extends Screen {
         addRenderableWidget(new Slider(leftPadding, levelSliderY, levelSliderW, EffectEditorState.MIN_LEVEL, EffectEditorState.MAX_LEVEL, EffectEditorState::amplifier, EffectEditorState::setAmplifier, () -> {}));
 
         // Duration input
-        int durationY = offY + (int) (viewH * 0.73046875); // 187 px
-
         durationInput = new EditBox(font_, leftPadding, durationY, widthCenter - leftPadding, CONTROL_BUTTON_SIZE, Component.empty()) {
             @Override
             public ComponentPath nextFocusPath(@NonNull FocusNavigationEvent event) {
