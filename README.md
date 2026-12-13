@@ -28,9 +28,13 @@ https://github.com/user-attachments/assets/e0ecc3c6-59d0-45ed-bd1c-2a6d392e9038
 
 All keys can be changed in Options > Controls.
 
+### For older versions, switch to previous branches.
+
+<img src="docs/screenshot.png" alt="versions" width="400">
+
 ## Requirements
 
-- Minecraft 26.2
+- Minecraft 26.3
 - [Fabric Loader](https://fabricmc.net/use/)
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 

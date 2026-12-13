@@ -28,9 +28,13 @@ https://github.com/user-attachments/assets/e0ecc3c6-59d0-45ed-bd1c-2a6d392e9038
 
 Все клавиши можно поменять в «Настройки > Управление».
 
+### Для старых версий переключитесь на предыдущие ветки.
+
+<img src="docs/screenshot.png" alt="versions" width="400">
+
 ## Требования
 
-- Minecraft 26.2
+- Minecraft 26.3
 - [Fabric Loader](https://fabricmc.net/use/)
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 
