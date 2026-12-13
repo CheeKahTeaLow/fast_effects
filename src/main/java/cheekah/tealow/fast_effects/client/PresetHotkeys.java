@@ -22,8 +22,8 @@ public class PresetHotkeys {
     private static Set<EffectPreset> wasDown = Collections.newSetFromMap(new IdentityHashMap<>());
     private static Set<EffectPreset> nowDown = Collections.newSetFromMap(new IdentityHashMap<>());
 
-    private static boolean isDown(Minecraft client, int key) {
-        return InputConstants.isKeyDown(client.getWindow(), key);
+    private static boolean isDown(int key) {
+        return InputConstants.isKeyDown(key);
     }
 
     private static void rebuildIfNeeded() {
@@ -35,27 +35,27 @@ public class PresetHotkeys {
             String[] hotkey = preset.currentHotkey().getString().split(" \\+ ");
             if(hotkey.length != 2 || hotkey[1].isEmpty()) continue;
 
-            PARSED.add(new Parsed(preset, hotkey[0].equals("CTRL"), hotkey[1].charAt(0)));
+            PARSED.add(new Parsed(preset, hotkey[0].equals("CTRL"), KeyLetters.fromLetter(hotkey[1].charAt(0))));
         }
     }
 
     public static void tick(Minecraft client) {
-        boolean ctrl = isDown(client, InputConstants.KEY_LCONTROL) || isDown(client, InputConstants.KEY_RCONTROL);
-        boolean alt = isDown(client, InputConstants.KEY_LALT) || isDown(client, InputConstants.KEY_RALT);
+        boolean ctrl = isDown(InputConstants.KEY_LCONTROL) || isDown(InputConstants.KEY_RCONTROL);
+        boolean alt = isDown(InputConstants.KEY_LALT) || isDown(InputConstants.KEY_RALT);
 
         if(!ctrl && !alt) {
             wasDown.clear();
             return;
         }
 
-        boolean shift = isDown(client, InputConstants.KEY_LSHIFT) || isDown(client, InputConstants.KEY_RSHIFT);
+        boolean shift = isDown(InputConstants.KEY_LSHIFT) || isDown(InputConstants.KEY_RSHIFT);
         rebuildIfNeeded();
         nowDown.clear();
 
         for(Parsed parsed : PARSED) {
             boolean modifierOk = !shift && (parsed.ctrl() ? (ctrl && !alt) : (alt && !ctrl));
 
-            if(modifierOk && isDown(client, parsed.key())) {
+            if(modifierOk && isDown(parsed.key())) {
                 swallowVanilla(client, parsed.key());
                 nowDown.add(parsed.preset());
                 if(!wasDown.contains(parsed.preset())) {
@@ -87,7 +87,7 @@ public class PresetHotkeys {
     }
 
     private static void swallowVanilla(Minecraft client, int keyCode) {
-        String keyName = InputConstants.Type.KEYSYM.getOrCreate(keyCode).getName();
+        String keyName = InputConstants.Type.KEYBOARD.getOrCreate(keyCode).getName();
 
         for(KeyMapping mapping : client.options.keyMappings) {
             if(mapping.saveString().equals(keyName)) {

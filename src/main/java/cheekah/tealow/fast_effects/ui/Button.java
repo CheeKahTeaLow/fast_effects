@@ -1,5 +1,6 @@
 package cheekah.tealow.fast_effects.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -39,7 +40,7 @@ public class Button extends AbstractButton {
 
     @Override
     public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
-        if(!active && event.button() == 1 && rightClick != null && isMouseOver(event.x(), event.y())) {
+        if(!active && event.button() == InputConstants.MOUSE_BUTTON_RIGHT && rightClick != null && isMouseOver(event.x(), event.y())) {
             playButtonClickSound(Minecraft.getInstance().getSoundManager());
             handleRightClick();
             return true;
@@ -108,12 +109,12 @@ public class Button extends AbstractButton {
 
     @Override
     protected boolean isValidClickButton(MouseButtonInfo info) {
-        return info.button() == 0 || (rightClick != null && info.button() == 1);
+        return info.button() == InputConstants.MOUSE_BUTTON_LEFT || (rightClick != null && info.button() == InputConstants.MOUSE_BUTTON_RIGHT);
     }
 
     @Override
     public void onClick(MouseButtonEvent event, boolean doubleClick) {
-        if(event.button() == 1) {
+        if(event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             handleRightClick();
         } else {
             super.onClick(event, doubleClick);

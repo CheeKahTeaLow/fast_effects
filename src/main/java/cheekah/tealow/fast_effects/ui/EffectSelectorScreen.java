@@ -1,5 +1,6 @@
 package cheekah.tealow.fast_effects.ui;
 
+import cheekah.tealow.fast_effects.client.KeyLetters;
 import cheekah.tealow.fast_effects.client.TargetFinder;
 import cheekah.tealow.fast_effects.effect.EffectEditorState;
 import cheekah.tealow.fast_effects.mode.BrushMode;
@@ -9,7 +10,6 @@ import cheekah.tealow.fast_effects.effect.Effects;
 import cheekah.tealow.fast_effects.client.Helper;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -30,7 +30,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
 import org.jspecify.annotations.NonNull;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -413,7 +412,7 @@ public class EffectSelectorScreen extends Screen {
     }
 
     private static void renderEffectNameTooltip(Identifier effect) {
-        g.tooltip(font_, tip(Effects.getName(effect)), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+        g.tooltip(font_, tip(Effects.getName(effect)), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
     }
 
     private static void renderHotkeyErrorTooltip() {
@@ -423,7 +422,7 @@ public class EffectSelectorScreen extends Screen {
             return;
         }
 
-        g.tooltip(font_, tip(hotkeyError), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+        g.tooltip(font_, tip(hotkeyError), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
     }
 
     private static void renderDeletePresetTooltip() {
@@ -440,7 +439,7 @@ public class EffectSelectorScreen extends Screen {
         if(now - presetZoneHoverStart < DELETE_HINT_DELAY_MS) return;
         if(now - tooltipStartHotkeyError <= 3000) return;
 
-        g.tooltip(font_, tip(DELETE_HINT), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+        g.tooltip(font_, tip(DELETE_HINT), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
     }
 
     private static void renderPresets() {
@@ -555,7 +554,7 @@ public class EffectSelectorScreen extends Screen {
 
     private static boolean isReservedHotkey(Helper.KeyModifier modifier, int key) {
         int dropItem = KeyMappingHelper.getBoundKeyOf(KEYS.keyDrop).getValue();
-        int narrator = GLFW.GLFW_KEY_B;
+        int narrator = InputConstants.KEY_B;
         int moveForward = KeyMappingHelper.getBoundKeyOf(KEYS.keyUp).getValue();
         int moveBackward = KeyMappingHelper.getBoundKeyOf(KEYS.keyDown).getValue();
         int moveLeft = KeyMappingHelper.getBoundKeyOf(KEYS.keyLeft).getValue();
@@ -580,7 +579,7 @@ public class EffectSelectorScreen extends Screen {
         if(pendingModifier.equals(Helper.KeyModifier.NONE)) {
             setHotkeyError(NEED_MODIFIER);
         } else {
-            EffectEditorState.setHotkey(Component.literal(String.format("%s + %s", pendingModifier.equals(Helper.KeyModifier.CTRL) ? "CTRL" : "ALT", (char) pendingKey)));
+            EffectEditorState.setHotkey(Component.literal(String.format("%s + %s", pendingModifier.equals(Helper.KeyModifier.CTRL) ? "CTRL" : "ALT", KeyLetters.toLetter(pendingKey))));
         }
     }
 
@@ -662,9 +661,8 @@ public class EffectSelectorScreen extends Screen {
     }
 
     private static boolean isShiftDown() {
-        Window window = Minecraft.getInstance().getWindow();
-        return InputConstants.isKeyDown(window, InputConstants.KEY_LSHIFT)
-            || InputConstants.isKeyDown(window, InputConstants.KEY_RSHIFT);
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+            || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     private static void updateButtonStates() {
@@ -754,7 +752,7 @@ public class EffectSelectorScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if(event.button() == 0 && heldPresetIndex >= 0) {
+        if(event.button() == InputConstants.MOUSE_BUTTON_LEFT && heldPresetIndex >= 0) {
             int index = heldPresetIndex;
             heldPresetIndex = -1;
 
@@ -770,7 +768,7 @@ public class EffectSelectorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if(event.button() == 0) {
+        if(event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             int mouseX = (int) event.x();
             int mouseY = (int) event.y();
 
@@ -822,7 +820,7 @@ public class EffectSelectorScreen extends Screen {
                 return true;
             }
 
-            boolean isLetter = key >= GLFW.GLFW_KEY_A && key <= GLFW.GLFW_KEY_Z;
+            boolean isLetter = KeyLetters.isLetter(key);
 
             if(isLetter) {
                 if(event.hasControlDown()) pendingModifier = Helper.KeyModifier.CTRL;
